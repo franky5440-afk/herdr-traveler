@@ -69,7 +69,7 @@
       "min": 44,
       "max": 480,
       "background": {
-        "image": "mods/traveler-chrome/sidebar.png",
+        "image": "mods/traveler-chrome/sidebar-3d.png",
         "fit": "cover"
       },
       "resizable": false

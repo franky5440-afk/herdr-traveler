@@ -2,7 +2,7 @@
 
 [English](README.md) · **繁體中文** · [日本語](README.ja.md)
 
-把 Herdr 視窗變成小小的 RPG。Agent 是隊伍成員，Machine 是建築，側欄是一整幅黃昏小鎮。
+把 Herdr 視窗變成小小的 RPG。Agent 是隊伍成員，Machine 是建築，側欄是一整座 3D 夜晚小鎮。
 
 ![Traveler](preview.png)
 
@@ -46,7 +46,7 @@ rsync -a --exclude jobs.json --exclude places.json mods/ "$H/mods/"
 
 - **頭像：** 改 `mods/traveler-agents/jobs.json`，分頁和卡片共用這一份。分頁名稱對應 `warrior`、`merchant`、`thief`、`cleric`、`scholar`、`hunter`、`apothecary`、`dancer`；沒列到的會自動配還沒被用掉的角色，八位用完才會重複。
 - **建築：** 改 `mods/traveler-spaces/places.json`，例如 `{"My Mac": "palace"}`。可選 `palace`、`mansion`、`church`、`colosseum`。
-- **換圖：** 角色是 `mods/traveler-agents/sprites-3d/` 裡的逐格 PNG，建築在 `mods/traveler-spaces/buildings-3d/`；背景與圖示的 prompt 在 [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md)。
+- **換圖：** 角色是 `mods/traveler-agents/sprites-3d/` 裡的逐格 PNG，建築在 `mods/traveler-spaces/buildings-3d/`，圖示在 `mods/traveler-tabs/icons-3d/`，側欄是 `mods/traveler-chrome/sidebar-3d.png`；地圖的 prompt 在 [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md)。
 - **每台機器頭像一致：** 頭像由分頁名稱和該機器的 `jobs.json` 決定，把同一份 `jobs.json` 複製到每台機器就好。
 - **音效：** 這個版面不附音效，請用自己的。把 MP3 放到 `~/.config/herdr-app/sounds/`，再把下面這段加進 `~/.config/herdr-app/settings.json`，其他設定保留。`done` 在 agent 完成時播放，`blocked` 在它需要你時播放。到 Settings > Alerts 按 Play 試聽。音效屬於個人設定，換版面後還在；請使用你有權使用的檔案。
 
@@ -147,4 +147,4 @@ rm -f ~/Library/LaunchAgents/dev.herdr-traveler.builder-models.plist
 
 程式碼採 Apache 2.0，見 [LICENSE](LICENSE) 與 [NOTICE](NOTICE)。`traveler-spaces`、`traveler-tabs`、`traveler-chrome` 是修改過的 Herdr 自帶 MOD。
 
-圖片**不在** Apache 授權範圍內。3D 角色與建築保留所有權利：可以隨這個版面使用，但不能用在別的地方、單獨散布或販售。背景與圖示由圖像模型生成，見 [ART-NOTICE.md](ART-NOTICE.md)。角色都是原創設計。本專案與 Herdr 及任何遊戲公司無關。
+圖片**不在** Apache 授權範圍內。3D 角色、建築、圖示與側欄小鎮保留所有權利：可以隨這個版面使用，但不能用在別的地方、單獨散布或販售。地圖由圖像模型生成，見 [ART-NOTICE.md](ART-NOTICE.md)。角色都是原創設計。本專案與 Herdr 及任何遊戲公司無關。
