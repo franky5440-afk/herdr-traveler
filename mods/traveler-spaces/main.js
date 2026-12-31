@@ -12,7 +12,7 @@ const PLACES_FILE = `${appHome()}/mods/traveler-spaces/places.json`;
 // 有設定就照設定；沒設定的依名稱固定配一種，重新排序也不會換。
 const placeFor = (name, places) => {
   const place = PLACES.includes(places[name]) ? places[name] : PLACES[[...name].reduce((n, c) => n + c.codePointAt(0), 0) % PLACES.length];
-  return `mods/traveler-spaces/art/${place}.png`;
+  return `mods/traveler-spaces/buildings-3d/${place}.png`;
 };
 
 function find(node, id) {

@@ -1,6 +1,6 @@
 # Traveler
 
-A dusk-toned RPG layout for Herdr. Each agent is an animated 3D party member with HP/SP bars, each machine is a building, and each tab carries its agent's face. By the maker of Waycamp (github.com/franky5440-afk/waycamp), a separate desktop widget that shows Claude Code usage as a travelers' camp.
+A dusk-toned RPG layout for Herdr. Each agent is an animated 3D party member with HP/SP bars, each machine is a 3D building, and each tab carries its agent's face. By the maker of Waycamp (github.com/franky5440-afk/waycamp), a separate desktop widget that shows Claude Code usage as a travelers' camp.
 
 ![Traveler](preview.png)
 
@@ -39,7 +39,7 @@ The Waycamp card in the picture's bottom right corner is an ad for that app, not
 - `scripts/traveler-statusline.mjs` (optional): a Claude Code `statusLine` command that writes numbers, the session ID, the session name, the model and the effort to `data/traveler/sessions/<terminal id>.json`. The name is the `session_name` from its input, stripped of control and bidi characters and cut to 80 characters; the mod cleans it again on read.
 - `scripts/traveler-builder-models.mjs` (optional, runs outside Herdr every 60 s from launchd): for live Codex/OpenCode terminals (`hc ls --json`) it reads `~/.cache/builder-state/<terminal id>` (`kind`, `pane`, `dir`, `started`, written by the user's launcher), then the last `turn_context` of the matching Codex rollout (`session_meta.cwd` equal, `originator` `codex-tui`, started after the state file) or the newest top-level `session_v2` row of `~/.local/share/opencode/opencode.db` opened read-only. It writes the same cache with `model` and `effort`, no session ID, and everything else null. It reads conversation files and a database that also holds credentials, so the README carries a warning; it parses only those fields.
 - Shipped mods used: `pane`, `files`, `changes`, `workspace-status`, `menu`, `new-menu`, `picker`.
-- Art: 87 character frames (8 jobs × 3 states) and 8 portraits (`head-<job>.png`, also used by `traveler-tabs`) in `mods/traveler-agents/sprites-3d/`, 4 buildings, 3 icons, 1 sidebar image and 1 map, in each mod's folder. The characters are all rights reserved: copy them only to install this layout, and use your own art in anything you publish (`ART-NOTICE.md`). See `docs/ART-PROMPTS.md`.
+- Art: 87 character frames (8 jobs × 3 states) and 8 portraits (`head-<job>.png`, also used by `traveler-tabs`) in `mods/traveler-agents/sprites-3d/`, 4 buildings (`mods/traveler-spaces/buildings-3d/`), 3 icons, 1 sidebar image and 1 map, in each mod's folder. The characters and buildings are all rights reserved: copy them only to install this layout, and use your own art in anything you publish (`ART-NOTICE.md`). See `docs/ART-PROMPTS.md`.
 - No mod opens a network connection of its own; on connected remote machines Herdr runs the `git` calls there. For agents on another machine (`laptop/t1`), `traveler-agents` reads that machine's `~/.config/herdr-app/data/traveler/sessions/<id>.json` with `readTextFile(path, { on })` once a minute over Herdr's existing connection; it runs nothing there. Nothing reads credentials.
 
 **Watch out:**
