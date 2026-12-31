@@ -19,10 +19,21 @@ const model = (v) => text(v, 40);
 const sessionId = (v) => (typeof v === "string" && v.length <= 64 && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(v) ? v : null);
 const pct = (v) => (typeof v === "number" && v >= 0 && v <= 100 ? v : null);
 
-function main() {
-  const id = process.env.HC_TERMINAL_ID ?? "";
-  if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id)) return;
+const TERMINAL_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+// Background sessions (`claude agents`) have no HC_TERMINAL_ID. The terminal that
+// shows one can write its own id to links/<session id>.
+function linkedTerminal(session) {
+  if (session === null) return "";
+  const dir = process.env.TRAVELER_LINKS_DIR
+    || join(homedir(), ".config/herdr-app/data/traveler/links");
+  try {
+    return readFileSync(join(dir, session), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
 
+function main() {
   let raw;
   try {
     raw = JSON.parse(readFileSync(0, "utf8"));
@@ -30,13 +41,17 @@ function main() {
     return;
   }
 
+  const session = sessionId(raw?.session_id);
+  const id = process.env.HC_TERMINAL_ID || linkedTerminal(session);
+  if (!TERMINAL_ID.test(id)) return;
+
   const context = pct(raw?.context_window?.remaining_percentage);
   const used = pct(raw?.rate_limits?.five_hour?.used_percentage);
   const data = {
     updatedAt: Math.floor(Date.now() / 1000),
     contextRemainingPct: context === null ? null : Math.round(context),
     fiveHourRemainingPct: used === null ? null : Math.round(100 - used),
-    sessionId: sessionId(raw?.session_id),
+    sessionId: session,
     sessionName: name(raw?.session_name),
     // The model's display name; effort only exists for models that support it.
     model: model(raw?.model?.display_name),

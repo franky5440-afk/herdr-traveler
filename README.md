@@ -46,7 +46,7 @@ rsync -a --exclude jobs.json --exclude places.json mods/ "$H/mods/"
 
 - **Portraits:** edit `mods/traveler-agents/jobs.json`; tabs and cards share it. Tab names map to `warrior`, `merchant`, `thief`, `cleric`, `scholar`, `hunter`, `apothecary` or `dancer`. Unlisted tabs get a free character, so nobody repeats until all eight are taken.
 - **Buildings:** edit `mods/traveler-spaces/places.json`, for example `{"My Mac": "palace"}`. Options: `palace`, `mansion`, `church`, `colosseum`.
-- **New art:** characters are PNG frames in `mods/traveler-agents/sprites-3d/`, buildings are in `mods/traveler-spaces/buildings-3d/`, icons are in `mods/traveler-tabs/icons-3d/`, and the sidebar is `mods/traveler-chrome/sidebar-3d.png`. The map prompt is in [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md).
+- **New art:** characters are PNG frames in `mods/traveler-agents/sprites-3d/`, buildings are in `mods/traveler-spaces/buildings-3d/`, icons are in `mods/traveler-tabs/icons-3d/`, and the sidebar is `mods/traveler-chrome/sidebar-3d.png`. The islands behind the terminals are `mods/traveler-chrome/map-3d.png`.
 - **Same faces on every machine:** a portrait comes from the tab name and that machine's `jobs.json`. Copy the same `jobs.json` to each machine.
 - **Sounds:** none are included, so use your own. Put MP3 files in `~/.config/herdr-app/sounds/` and add the key below to `~/.config/herdr-app/settings.json`, keeping your other settings. `done` plays when an agent finishes, `blocked` when it needs you. Test them with the Play buttons in Settings > Alerts. Sounds belong to your settings, so switching layouts keeps them; use only files you have the rights to.
 
@@ -147,4 +147,4 @@ This also deletes everything in your inbox folder, so move anything you want to 
 
 Code is Apache 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). `traveler-spaces`, `traveler-tabs` and `traveler-chrome` are modified copies of Herdr's built-in mods.
 
-Images are **not** covered by the Apache license. The 3D characters, buildings, icons and sidebar town are all rights reserved: use them with this layout, but don't reuse them elsewhere, share them on their own or sell them. The map was made with an image model. See [ART-NOTICE.md](ART-NOTICE.md). All characters are original. This project isn't affiliated with Herdr or any game publisher.
+Images are **not** covered by the Apache license. The 3D characters, buildings, icons, sidebar town and islands are all rights reserved: use them with this layout, but don't reuse them elsewhere, share them on their own or sell them. See [ART-NOTICE.md](ART-NOTICE.md). All characters are original. This project isn't affiliated with Herdr or any game publisher.

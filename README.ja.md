@@ -46,7 +46,7 @@ rsync -a --exclude jobs.json --exclude places.json mods/ "$H/mods/"
 
 - **顔グラフィック:** `mods/traveler-agents/jobs.json` を編集します。タブとカードで共通です。タブ名に `warrior`、`merchant`、`thief`、`cleric`、`scholar`、`hunter`、`apothecary`、`dancer` を対応させます。一覧にないタブには空いているキャラクターを割り当て、8 人全員が使われるまで重複しません。
 - **建物:** `mods/traveler-spaces/places.json` を編集します。例: `{"My Mac": "palace"}`。選択肢は `palace`、`mansion`、`church`、`colosseum` です。
-- **新しい画像:** キャラクターは `mods/traveler-agents/sprites-3d/` の PNG フレーム、建物は `mods/traveler-spaces/buildings-3d/`、アイコンは `mods/traveler-tabs/icons-3d/`、サイドバーは `mods/traveler-chrome/sidebar-3d.png` です。地図のプロンプトは [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md) にあります。
+- **新しい画像:** キャラクターは `mods/traveler-agents/sprites-3d/` の PNG フレーム、建物は `mods/traveler-spaces/buildings-3d/`、アイコンは `mods/traveler-tabs/icons-3d/`、サイドバーは `mods/traveler-chrome/sidebar-3d.png` です。ターミナルの背景の群島は `mods/traveler-chrome/map-3d.png` です。
 - **全マシンで同じ顔にする:** 顔グラフィックはタブ名とそのマシンの `jobs.json` で決まります。同じ `jobs.json` を各マシンにコピーしてください。
 - **サウンド:** このレイアウトにサウンドは含まれていないため、ご自身のものを使ってください。MP3 を `~/.config/herdr-app/sounds/` に置き、下のキーを `~/.config/herdr-app/settings.json` に追加します。ほかの設定はそのまま残してください。`done` はエージェントの完了時、`blocked` は対応が必要なときに鳴ります。Settings > Alerts の Play ボタンで試聴できます。サウンドは個人設定なので、レイアウトを切り替えても残ります。使用する権利のあるファイルを使ってください。
 
@@ -147,4 +147,4 @@ rm -f ~/Library/LaunchAgents/dev.herdr-traveler.builder-models.plist
 
 コードは Apache 2.0 です。[LICENSE](LICENSE) と [NOTICE](NOTICE) をご覧ください。`traveler-spaces`、`traveler-tabs`、`traveler-chrome` は Herdr 標準 MOD の改変版です。
 
-画像は Apache ライセンスの対象**外**です。3D のキャラクター・建物・アイコン・サイドバーの町の権利はすべて留保されています。このレイアウトと一緒に使うことはできますが、他の用途への流用、単体での配布、販売はできません。地図は画像生成モデルで作ったものです。[ART-NOTICE.md](ART-NOTICE.md) をご覧ください。キャラクターはすべてオリジナルです。本プロジェクトは Herdr やゲーム会社とは関係ありません。
+画像は Apache ライセンスの対象**外**です。3D のキャラクター・建物・アイコン・サイドバーの町・群島の権利はすべて留保されています。このレイアウトと一緒に使うことはできますが、他の用途への流用、単体での配布、販売はできません。[ART-NOTICE.md](ART-NOTICE.md) をご覧ください。キャラクターはすべてオリジナルです。本プロジェクトは Herdr やゲーム会社とは関係ありません。

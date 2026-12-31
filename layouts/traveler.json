@@ -108,7 +108,7 @@
                     "position": "top"
                   },
                   "background": {
-                    "image": "mods/traveler-chrome/map.png",
+                    "image": "mods/traveler-chrome/map-3d.png",
                     "fit": "cover"
                   },
                   "border": {
