@@ -67,7 +67,11 @@ cp scripts/traveler-statusline.mjs ~/.config/herdr-app/data/traveler/statusline.
 { "statusLine": { "type": "command", "command": "node ~/.config/herdr-app/data/traveler/statusline.mjs", "refreshInterval": 60 } }
 ```
 
-これを `~/.claude/settings.json` に追加します。既存のステータスラインは置き換えられます。スクリプトが保存するのは数値、セッション名(`/rename` で付けた名前)、モデル名、effort だけです。設定しない場合、HP と SP は `—` と表示されます。別のマシンのエージェントは、そのマシンにもスクリプトを入れてください。カードは Herdr の接続を通じて 1 分ごとに読み込みます。
+これを `~/.claude/settings.json` に追加します。既存のステータスラインは置き換えられます。スクリプトが保存するのは数値、セッション ID、セッション名(`/rename` で付けた名前)、モデル名、effort だけです。設定しない場合、HP と SP は `—` と表示されます。別のマシンのエージェントは、そのマシンにもスクリプトを入れてください。カードは Herdr の接続を通じて 1 分ごとに読み込みます。
+
+HP は緑で、40% を下回るとオレンジになります。SP は青です。
+
+カードは `~/.config/herdr-app/data/traveler/roster.json` も書き出します。内容はターミナル ID(別のマシンの場合は `マシン名/ID`)とキャラクターの対応で、同じマシンの他のツールが同じ顔を表示するためのものです。外部には送信されず、書き込めない場合もカードは通常どおり動きます。
 
 ## Codex と OpenCode のモデルと effort(任意、警告を必ずお読みください)
 
@@ -128,9 +132,16 @@ rm -f ~/Library/LaunchAgents/dev.herdr-traveler.builder-models.plist
 
 - `traveler-spaces` はすべてのターミナルのフォルダーで `git` を自動実行し、`hc machine ls` も実行します。接続中のリモートマシンでは、Herdr がそのマシンで実行します。
 - `inbox` は `mkdir`、`find`、`stat`、`open`、`cp`(デスクトップへコピー、上書きしない)、`trash`(ゴミ箱へ移動)を実行します。
+- `traveler-agents` が書き込むのは `data/traveler/roster.json` だけで、内容はターミナル ID(リモートマシン名を含む)とキャラクター名です。
 - どの MOD も自らネットワーク接続を開かず、認証情報も読みません。
 - 任意の `traveler-builder-models.mjs` は Herdr の外で動き、上で説明したとおり Codex の会話ファイルと OpenCode のデータベースを読み、`hc ls --json` を実行します。
 - **信頼できないリポジトリの中でターミナルを開かないでください。** `git status` は、そのリポジトリ自身の `.git/config` にあるフィルターを実行することがあります(`.git` を含むダウンロードしたアーカイブなど)。クローン内に隠された bare リポジトリはブロックされます。
+
+## もうひとつの作品: Waycamp
+
+[Waycamp](https://github.com/franky5440-afk/waycamp) は Claude Code の使用量をデスクトップに表示します。macOS では旅人のキャンプ、Linux では Cinnamon デスクレットです。使用枠、コストの目安、各会話の残りコンテキストがわかります。独立したアプリなので、どちらか片方だけでも使えます。
+
+<a href="https://github.com/franky5440-afk/waycamp"><img src="https://raw.githubusercontent.com/franky5440-afk/waycamp/master/docs/mac-widget.webp" alt="macOS 上の Waycamp、昼と夜" width="480"></a>
 
 ## ライセンスと画像
 

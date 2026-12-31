@@ -202,6 +202,32 @@ export function modelText(model, effort) {
   return e === null ? m : `${m} · ${e}`;
 }
 
+// HP 低於 40% 換警示色；沒有數字不算低。
+export function hpLow(value) {
+  return typeof value === "number" && value < 40;
+}
+
+// 職業名冊：給其他本機工具（例如 Waycamp）對照「哪個終端機是哪個職業」。
+// 只有代號與職業，不含狀態；照代號排序，agent 換順序不算有變。
+const ROSTER_VERSION = 1;
+export function rosterEntries(list, assigned) {
+  return list
+    .map((a) => ({ address: a.address, job: jobIn(a.tab_name, assigned) }))
+    .filter((e) => e.job !== null)
+    .sort((a, b) => (a.address < b.address ? -1 : a.address > b.address ? 1 : 0));
+}
+
+// 要寫進名冊的文字；跟舊檔內容一樣就回 null，不必重寫。
+export function rosterText(old, entries, now) {
+  try {
+    const data = JSON.parse(old);
+    if (data.version === ROSTER_VERSION && JSON.stringify(data.agents) === JSON.stringify(entries)) return null;
+  } catch {
+    // 沒有舊檔或壞掉：重寫。
+  }
+  return `${JSON.stringify({ version: ROSTER_VERSION, updatedAt: now, agents: entries })}\n`;
+}
+
 // 一條 HP/SP 條要畫的東西：沒有數字（或沒有時間戳）就顯示「—」且不填色；
 // 過舊只加標記，數字照實顯示，不改寫成別的值。
 export function gauge(value, updatedAt, now) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude Code statusLine: writes this session's context, 5-hour quota, session
-// name and current model/effort to a cache file for the traveler mod.
+// id, name and current model/effort to a cache file for the traveler mod.
 // Prints nothing. Reads no credentials.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -15,6 +15,8 @@ const text = (v, max) => {
 };
 const name = (v) => text(v, 80);
 const model = (v) => text(v, 40);
+// Lets other local tools match this terminal to a conversation; never cut, a partial id is wrong.
+const sessionId = (v) => (typeof v === "string" && v.length <= 64 && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(v) ? v : null);
 const pct = (v) => (typeof v === "number" && v >= 0 && v <= 100 ? v : null);
 
 function main() {
@@ -34,6 +36,7 @@ function main() {
     updatedAt: Math.floor(Date.now() / 1000),
     contextRemainingPct: context === null ? null : Math.round(context),
     fiveHourRemainingPct: used === null ? null : Math.round(100 - used),
+    sessionId: sessionId(raw?.session_id),
     sessionName: name(raw?.session_name),
     // The model's display name; effort only exists for models that support it.
     model: model(raw?.model?.display_name),

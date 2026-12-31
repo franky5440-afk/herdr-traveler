@@ -67,7 +67,11 @@ cp scripts/traveler-statusline.mjs ~/.config/herdr-app/data/traveler/statusline.
 { "statusLine": { "type": "command", "command": "node ~/.config/herdr-app/data/traveler/statusline.mjs", "refreshInterval": 60 } }
 ```
 
-Add that to `~/.claude/settings.json`. If you already have a status line, it will be replaced. The script stores only numbers, the session name (set with `/rename`), the model name and the effort. Without it, HP and SP show `—`. For agents on another machine, install the script there too; the card reads it over Herdr's connection once a minute.
+Add that to `~/.claude/settings.json`. If you already have a status line, it will be replaced. The script stores only numbers, the session ID, the session name (set with `/rename`), the model name and the effort. Without it, HP and SP show `—`. For agents on another machine, install the script there too; the card reads it over Herdr's connection once a minute.
+
+HP is green and turns orange below 40%; SP is blue.
+
+The cards also write `~/.config/herdr-app/data/traveler/roster.json`, a list of terminal ids (`machine/id` for agents on another machine) and their characters, so other tools on your computer can show the same faces. Nothing is sent anywhere, and the cards work the same if the file can't be written.
 
 ## Model and effort for Codex and OpenCode (optional, read the warning)
 
@@ -128,9 +132,16 @@ This also deletes everything in your inbox folder, so move anything you want to 
 
 - `traveler-spaces` runs `git` in every folder your terminals are in, by itself, and `hc machine ls`. On connected remote machines, Herdr runs that `git` there.
 - `inbox` runs `mkdir`, `find`, `stat`, `open`, `cp` (copy to Desktop, never overwrites) and `trash` (Move to Trash).
+- `traveler-agents` writes one file, `data/traveler/roster.json`, with terminal ids, including the names of remote machines, and character names.
 - No mod opens a network connection of its own or reads credentials.
 - The optional `traveler-builder-models.mjs` runs outside Herdr, reads Codex conversation files and the OpenCode database as described above, and runs `hc ls --json`.
 - **Don't open a terminal inside a repo you don't trust.** `git status` can run filters from that repo's own `.git/config`, for example in a downloaded archive that includes `.git`. Bare repos hidden inside a clone are blocked.
+
+## Also by me: Waycamp
+
+[Waycamp](https://github.com/franky5440-afk/waycamp) puts your Claude Code usage on your desktop: a travelers' camp on macOS, a Cinnamon desklet on Linux. It shows quota, cost estimates and how much context each conversation has left. It's a separate app, and neither one needs the other.
+
+<a href="https://github.com/franky5440-afk/waycamp"><img src="https://raw.githubusercontent.com/franky5440-afk/waycamp/master/docs/mac-widget.webp" alt="Waycamp on macOS by day and by night" width="480"></a>
 
 ## License and art
 

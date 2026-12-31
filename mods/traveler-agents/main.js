@@ -1,12 +1,14 @@
 // 旅人 Agents 卡片：把 agents() 畫成職業肖像卡片，HP/SP 讀 statusLine 寫的快取。
-// 只讀快取檔、不跑指令、不連網、不讀對話紀錄與憑證，沒有數字就不畫數字。
+// 不跑指令、不連網、不讀對話紀錄與憑證，沒有數字就不畫數字。
+// 唯一會寫的檔案是職業名冊 data/traveler/roster.json，寫失敗不影響卡片。
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { agents, appHome, readTextFile, run, setAgentOrder, spaces, theme, watchFolder, window } from "herdr";
-import { appLabel, assignJobs, cachePath, frameAt, gauge, jobIn, modelText, parseCache, portraitPath, remoteCachePath, spriteFrames, tabNames } from "./lib.js";
+import { agents, appHome, checking, readTextFile, run, setAgentOrder, spaces, theme, watchFolder, window, writeTextFile } from "herdr";
+import { appLabel, assignJobs, cachePath, frameAt, gauge, hpLow, jobIn, modelText, parseCache, portraitPath, remoteCachePath, rosterEntries, rosterText, spriteFrames, tabNames } from "./lib.js";
 
 const HOME = appHome();
 const SESSIONS_DIR = `${HOME}/data/traveler/sessions`;
+const ROSTER_FILE = `${HOME}/data/traveler/roster.json`;
 const JOBS_FILE = `${HOME}/mods/traveler-agents/jobs.json`;
 const PIC = 72;
 // Full-body sprites are 36x48 pixels at 4x: 72x96 points, two pixels per point on Retina.
@@ -82,6 +84,9 @@ function modelLine(model, t) {
 export default class Traveler extends View {
   init(_props, cx) {
     this.jobs = {};
+    this.jobsLoaded = false;
+    this.rosterKey = null;
+    this.rosterBusy = false;
     this.cache = {};
     this.remote = {};
     this.tick = 0;
@@ -97,6 +102,10 @@ export default class Traveler extends View {
     cx.timer.every(30000, (cx) => {
       this.load(cx);
       this.watch(cx);
+      // A hidden copy doesn't render, so the roster catches up here; failed writes retry here too.
+      this.rosterKey = null;
+      const list = agents();
+      this.syncRoster(list, assignJobs(tabNames(spaces(), list), this.jobs), cx);
       // 遠端每 60 秒讀一次，跟 statusLine 的更新間隔一樣；遠端資料夾不能監看。
       if (++this.tick % 2 === 0) this.loadRemote(cx);
     });
@@ -137,7 +146,29 @@ export default class Traveler extends View {
         jobs = {};
       }
       this.jobs = jobs;
+      this.jobsLoaded = true;
       cx.notify();
+    });
+  }
+
+  // Writes the roster only when it changed. The key is set before the write, so a failure
+  // waits for the timer instead of retrying on every redraw.
+  syncRoster(list, assigned, cx) {
+    if (!this.jobsLoaded || this.rosterBusy || checking()) return;
+    const entries = rosterEntries(list, assigned);
+    const key = JSON.stringify(entries);
+    if (key === this.rosterKey) return;
+    this.rosterKey = key;
+    this.rosterBusy = true;
+    cx.spawn(async () => {
+      try {
+        const old = await readTextFile(ROSTER_FILE);
+        const text = rosterText(old, entries, Math.floor(Date.now() / 1000));
+        if (text !== null) await writeTextFile(ROSTER_FILE, text, old);
+      } catch {
+        // Optional output: the cards don't depend on it.
+      }
+      this.rosterBusy = false;
     });
   }
 
@@ -257,7 +288,7 @@ export default class Traveler extends View {
           .when(Boolean(label), (el) => el.child(tag(label, label.builder ? null : model, t)))
           .when(Boolean(label?.builder) && model !== null, (el) => el.child(h_flex().w_full().min_w(0).child(modelLine(model, t))))
           // Builders have no HP/SP source, so no empty bars.
-          .when(!label?.builder, (el) => el.child(bar("HP", hp, t.accent, t)).child(bar("SP", sp, t.solid, t))),
+          .when(!label?.builder, (el) => el.child(bar("HP", hp, hpLow(hp.pct) ? t.solid : t.done, t)).child(bar("SP", sp, t.working, t))),
       );
   }
 
@@ -265,6 +296,7 @@ export default class Traveler extends View {
     const t = theme();
     const list = agents();
     this.assigned = assignJobs(tabNames(spaces(), list), this.jobs);
+    this.syncRoster(list, this.assigned, cx);
     setAgentOrder(list.map((a) => a.address));
     // 剛出現的 agent 先補讀一次快取，不用等下一次計時器。
     const fresh = list.filter((a) => !this.seen.has(a.address));

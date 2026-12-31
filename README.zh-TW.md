@@ -67,7 +67,11 @@ cp scripts/traveler-statusline.mjs ~/.config/herdr-app/data/traveler/statusline.
 { "statusLine": { "type": "command", "command": "node ~/.config/herdr-app/data/traveler/statusline.mjs", "refreshInterval": 60 } }
 ```
 
-加進 `~/.claude/settings.json`。原本已有 status line 的話會被取代。腳本只存數字、session 名稱（用 `/rename` 取的）、模型名稱與 effort；沒裝時 HP、SP 顯示 `—`。其他機器上的 agent，要在那台也裝這個腳本；卡片每分鐘透過 Herdr 的連線讀一次。
+加進 `~/.claude/settings.json`。原本已有 status line 的話會被取代。腳本只存數字、session ID、session 名稱（用 `/rename` 取的）、模型名稱與 effort；沒裝時 HP、SP 顯示 `—`。其他機器上的 agent，要在那台也裝這個腳本；卡片每分鐘透過 Herdr 的連線讀一次。
+
+HP 是綠色，低於 40% 變橘色；SP 是藍色。
+
+卡片也會寫一份 `~/.config/herdr-app/data/traveler/roster.json`，內容是終端機代號（其他機器上的是 `機器名/代號`）和對應的角色，讓你電腦上的其他工具能顯示同一張臉。資料不會傳出去；檔案寫不進去時，卡片照常運作。
 
 ## Codex 與 OpenCode 的模型與 effort（選用，請先看警告）
 
@@ -128,9 +132,16 @@ rm -f ~/Library/LaunchAgents/dev.herdr-traveler.builder-models.plist
 
 - `traveler-spaces` 會自動在每個終端機所在的資料夾跑 `git`，並跑 `hc machine ls`。已連線的遠端機器，Herdr 會在那台執行。
 - `inbox` 會跑 `mkdir`、`find`、`stat`、`open`、`cp`（複製到桌面，不覆蓋）、`trash`（丟到垃圾桶）。
+- `traveler-agents` 只寫一個檔案 `data/traveler/roster.json`，內容是終端機代號（含遠端機器名稱）與角色名稱。
 - 所有 MOD 都不會自己開網路連線，也不讀憑證。
 - 選用的 `traveler-builder-models.mjs` 在 Herdr 外執行，會照上面說的讀 Codex 對話檔與 OpenCode 資料庫，並執行 `hc ls --json`。
 - **不要在不信任的 repo 裡開終端機。** `git status` 可能執行該 repo 自己 `.git/config` 裡的 filter，例如下載的壓縮檔裡帶有 `.git`。藏在 clone 裡的 bare repo 已被擋下。
+
+## 我的另一個作品：Waycamp
+
+[Waycamp](https://github.com/franky5440-afk/waycamp)（旅人營地）把 Claude Code 用量放上桌面：macOS 是一座旅人營地，Linux 是 Cinnamon 的 desklet。可以看額度、成本估算，以及每個對話還剩多少 context。它是獨立的 app，兩邊不需要一起裝。
+
+<a href="https://github.com/franky5440-afk/waycamp"><img src="https://raw.githubusercontent.com/franky5440-afk/waycamp/master/docs/mac-widget.webp" alt="Waycamp 在 macOS 上的白天與夜晚" width="480"></a>
 
 ## 授權與圖片
 
