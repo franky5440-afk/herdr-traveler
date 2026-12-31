@@ -2,7 +2,7 @@
 
 ## Characters
 
-The characters in `mods/traveler-agents/sprites-3d/` are original 3D renders made for this project in Blender, from a script written by Claude Code under Frank Lin's direction. No outside models, textures or fonts and no image model were used. `docs/sprites.gif`, `preview.png` and `layouts/traveler.png` show them.
+The characters in `mods/traveler-agents/sprites-3d/` are original 3D renders made for this project in Blender, from a script written by Claude Code under Frank Lin's direction. No outside models, textures or fonts and no image model were used. `docs/sprites.gif`, `preview.png` and `layouts/traveler.png` show them. The Waycamp scene in `preview.png` shows the same eight characters, and the same terms apply to them there.
 
 Copyright 2026 Frank Lin. All rights reserved. They are **not** covered by the Apache 2.0 license in this repo.
 
