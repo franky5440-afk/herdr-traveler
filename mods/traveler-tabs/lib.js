@@ -17,10 +17,7 @@ export const STALE_SECONDS = 300;
 
 const JOB_SET = new Set(JOBS);
 const SESSIONS_DIR = "data/traveler/sessions";
-const PORTRAITS_DIR = "mods/traveler-agents/art";
-const SPRITES_DIR = "mods/traveler-agents/sprites";
-// 有全身動圖的職業（tools/sprites/build.mjs 產生）；不在清單的職業卡片用肖像。
-const SPRITE_JOBS = new Set(["apothecary", "cleric", "dancer", "hunter", "merchant", "scholar", "thief", "warrior"]);
+const PORTRAITS_DIR = "mods/traveler-agents/sprites-3d";
 
 // 本機終端機代號：跟 scripts/traveler-statusline.mjs 寫檔名的規則一致，不收路徑字元。
 const LOCAL_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
@@ -92,14 +89,7 @@ export function jobIn(name, assigned) {
 
 // image() 只讀 Herdr 家目錄的相對路徑；只給八個已知職業，避免組出跳脫路徑。
 export function portraitPath(job) {
-  return typeof job === "string" && JOB_SET.has(job) ? `${PORTRAITS_DIR}/${job}.png` : null;
-}
-
-// 全身動圖：working 揮劍、blocked 舉手、其餘狀態（done、idle、沒有狀態）都是休息。
-export function spritePath(job, status) {
-  if (typeof job !== "string" || !SPRITE_JOBS.has(job)) return null;
-  const state = status === "working" || status === "blocked" ? status : "rest";
-  return `${SPRITES_DIR}/${job}-${state}.gif`;
+  return typeof job === "string" && JOB_SET.has(job) ? `${PORTRAITS_DIR}/head-${job}.png` : null;
 }
 
 // 快取只給本機終端機；遠端代號（vps/t7）沒有本機檔案。

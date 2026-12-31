@@ -2,7 +2,7 @@
 
 **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
-Turn your Herdr window into a pixel RPG. Agents become party members, machines become buildings, and the sidebar is one painted town at dusk.
+Turn your Herdr window into a little RPG. Agents become party members, machines become buildings, and the sidebar is one painted town at dusk.
 
 ![Traveler](preview.png)
 
@@ -10,7 +10,7 @@ Turn your Herdr window into a pixel RPG. Agents become party members, machines b
 
 ## Features
 
-- **Party cards:** each agent is an animated full-body pixel character that works, rests or waves for you by status, with HP (remaining context), SP (remaining 5-hour quota) and its Claude Code session name.
+- **Party cards:** each agent is an animated full-body 3D character that works, rests or waves for you by status, with HP (remaining context), SP (remaining 5-hour quota) and its Claude Code session name.
 - **Who is who:** each card has a program tag (Claude in gold, Codex and OpenCode in purple) and the model and effort it runs, for example `Opus 5.5 · high`.
 - **Buildings:** each machine's space gets a palace, mansion, church or colosseum.
 - **Git at a glance:** uncommitted files, unpushed commits and repos with no remote, added up across every terminal in a space.
@@ -46,7 +46,7 @@ rsync -a --exclude jobs.json --exclude places.json mods/ "$H/mods/"
 
 - **Portraits:** edit `mods/traveler-agents/jobs.json`; tabs and cards share it. Tab names map to `warrior`, `merchant`, `thief`, `cleric`, `scholar`, `hunter`, `apothecary` or `dancer`. Unlisted tabs get a free character, so nobody repeats until all eight are taken.
 - **Buildings:** edit `mods/traveler-spaces/places.json`, for example `{"My Mac": "palace"}`. Options: `palace`, `mansion`, `church`, `colosseum`.
-- **New art:** prompts are in [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md).
+- **New art:** characters are PNG frames in `mods/traveler-agents/sprites-3d/`. Prompts for the buildings and backgrounds are in [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md).
 - **Same faces on every machine:** a portrait comes from the tab name and that machine's `jobs.json`. Copy the same `jobs.json` to each machine.
 - **Sounds:** none are included, so use your own. Put MP3 files in `~/.config/herdr-app/sounds/` and add the key below to `~/.config/herdr-app/settings.json`, keeping your other settings. `done` plays when an agent finishes, `blocked` when it needs you. Test them with the Play buttons in Settings > Alerts. Sounds belong to your settings, so switching layouts keeps them; use only files you have the rights to.
 
@@ -147,4 +147,4 @@ This also deletes everything in your inbox folder, so move anything you want to 
 
 Code is Apache 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). `traveler-spaces`, `traveler-tabs` and `traveler-chrome` are modified copies of Herdr's built-in mods.
 
-The images were generated with Meta AI and are **not** covered by the Apache license. See [ART-NOTICE.md](ART-NOTICE.md). All characters are original. This project isn't affiliated with Herdr or any game publisher.
+Images are **not** covered by the Apache license. The 3D characters are all rights reserved: use them with this layout, but don't reuse them elsewhere, share them on their own or sell them. The buildings, backgrounds and icons were made with image models. See [ART-NOTICE.md](ART-NOTICE.md). All characters are original. This project isn't affiliated with Herdr or any game publisher.

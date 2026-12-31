@@ -17,9 +17,9 @@ export const STALE_SECONDS = 300;
 
 const JOB_SET = new Set(JOBS);
 const SESSIONS_DIR = "data/traveler/sessions";
-const PORTRAITS_DIR = "mods/traveler-agents/art";
-const SPRITES_DIR = "mods/traveler-agents/sprites";
-// 有全身動圖的職業（tools/sprites/build.mjs 產生）；不在清單的職業卡片用肖像。
+// 3D 動圖、大頭照與 manifest.json 都在這裡；圖不在 Apache 授權內，見 ART-NOTICE.md。
+const SPRITES_DIR = "mods/traveler-agents/sprites-3d";
+// 有全身動圖的職業；不在清單的職業卡片用大頭照。
 const SPRITE_JOBS = new Set(["apothecary", "cleric", "dancer", "hunter", "merchant", "scholar", "thief", "warrior"]);
 
 // 本機終端機代號：跟 scripts/traveler-statusline.mjs 寫檔名的規則一致，不收路徑字元。
@@ -103,23 +103,23 @@ export function jobIn(name, assigned) {
 
 // image() 只讀 Herdr 家目錄的相對路徑；只給八個已知職業，避免組出跳脫路徑。
 export function portraitPath(job) {
-  return typeof job === "string" && JOB_SET.has(job) ? `${PORTRAITS_DIR}/${job}.png` : null;
+  return typeof job === "string" && JOB_SET.has(job) ? `${SPRITES_DIR}/head-${job}.png` : null;
 }
 
-// 全身動圖每一格停留的毫秒數（從原本的 GIF 讀出來的節奏），檔名是 <職業>-<狀態>-<第幾格>.png。
+// 全身動圖每一格停留的毫秒數（跟 sprites-3d/manifest.json 一致），檔名是 <職業>-<狀態>-<第幾格>.png。
 // 不用 GIF：image() 播 GIF 時每個螢幕更新週期都重畫整個視窗，縮到 Dock 也照畫；
 // 逐格換圖只在換格那一刻重畫一次。
 const REST = [1800, 140, 900, 700];
 const BLOCKED = [320, 320];
 const SPRITE_DELAYS = {
-  apothecary: { rest: REST, blocked: BLOCKED, working: [100, 240, 60, 100, 140, 120] },
-  cleric: { rest: REST, blocked: BLOCKED, working: [300, 120, 120, 130, 200, 350, 150] },
-  dancer: { rest: REST, blocked: BLOCKED, working: [220, 100, 220, 100, 240, 160] },
-  hunter: { rest: [1600, 140, 900, 700], blocked: BLOCKED, working: [200, 100, 160, 100, 360, 80, 120, 200] },
-  merchant: { rest: REST, blocked: BLOCKED, working: [220, 70, 90, 160, 80, 140] },
-  scholar: { rest: REST, blocked: BLOCKED, working: [360, 360, 100, 80, 100, 300, 80, 240, 80] },
-  thief: { rest: [1700, 140, 1000, 700], blocked: BLOCKED, working: [160, 70, 70, 90, 200, 70, 140] },
-  warrior: { rest: REST, blocked: BLOCKED, working: [260, 140, 70, 90, 240] },
+  apothecary: { rest: REST, blocked: BLOCKED, working: [120, 200, 80, 120] },
+  cleric: { rest: REST, blocked: BLOCKED, working: [280, 180, 90, 260, 180] },
+  dancer: { rest: REST, blocked: BLOCKED, working: [320, 90, 90, 90, 90, 220] },
+  hunter: { rest: REST, blocked: BLOCKED, working: [220, 160, 340, 90, 200] },
+  merchant: { rest: REST, blocked: BLOCKED, working: [220, 130, 220, 130] },
+  scholar: { rest: REST, blocked: BLOCKED, working: [320, 160, 100, 240, 160] },
+  thief: { rest: REST, blocked: BLOCKED, working: [260, 140, 80, 80, 220] },
+  warrior: { rest: REST, blocked: BLOCKED, working: [260, 160, 80, 100, 260] },
 };
 
 // 全身動圖：working 揮劍、blocked 舉手、其餘狀態（done、idle、沒有狀態）都是休息。

@@ -2,7 +2,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · **日本語**
 
-Herdr のウィンドウをピクセル RPG に変えるレイアウトです。エージェントはパーティーの仲間に、マシンは建物に、サイドバーは夕暮れの町の一枚絵になります。
+Herdr のウィンドウを小さな RPG に変えるレイアウトです。エージェントはパーティーの仲間に、マシンは建物に、サイドバーは夕暮れの町の一枚絵になります。
 
 ![Traveler](preview.png)
 
@@ -10,7 +10,7 @@ Herdr のウィンドウをピクセル RPG に変えるレイアウトです。
 
 ## 機能
 
-- **パーティーカード:** エージェントごとに動く全身ドット絵キャラクターが、状態に応じて作業・休憩・手を振って呼びかけます。HP(残りコンテキスト)、SP(5 時間枠の残量)、Claude Code のセッション名も表示します。
+- **パーティーカード:** エージェントごとに動く全身 3D キャラクターが、状態に応じて作業・休憩・手を振って呼びかけます。HP(残りコンテキスト)、SP(5 時間枠の残量)、Claude Code のセッション名も表示します。
 - **ひと目で区別:** 各カードにプログラムのタグ(Claude は金、Codex と OpenCode は紫)と、使用中のモデルと effort を表示します。例: `Opus 5.5 · high`。
 - **建物:** マシンの Space ごとに宮殿、屋敷、教会、闘技場のいずれかを割り当てます。
 - **Git の状況:** 未コミットのファイル、未プッシュのコミット、リモートのないリポジトリを、Space 内の全ターミナルのフォルダーについて集計します。
@@ -46,7 +46,7 @@ rsync -a --exclude jobs.json --exclude places.json mods/ "$H/mods/"
 
 - **顔グラフィック:** `mods/traveler-agents/jobs.json` を編集します。タブとカードで共通です。タブ名に `warrior`、`merchant`、`thief`、`cleric`、`scholar`、`hunter`、`apothecary`、`dancer` を対応させます。一覧にないタブには空いているキャラクターを割り当て、8 人全員が使われるまで重複しません。
 - **建物:** `mods/traveler-spaces/places.json` を編集します。例: `{"My Mac": "palace"}`。選択肢は `palace`、`mansion`、`church`、`colosseum` です。
-- **新しい画像:** プロンプトは [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md) にあります。
+- **新しい画像:** キャラクターは `mods/traveler-agents/sprites-3d/` の PNG フレームです。建物と背景のプロンプトは [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md) にあります。
 - **全マシンで同じ顔にする:** 顔グラフィックはタブ名とそのマシンの `jobs.json` で決まります。同じ `jobs.json` を各マシンにコピーしてください。
 - **サウンド:** このレイアウトにサウンドは含まれていないため、ご自身のものを使ってください。MP3 を `~/.config/herdr-app/sounds/` に置き、下のキーを `~/.config/herdr-app/settings.json` に追加します。ほかの設定はそのまま残してください。`done` はエージェントの完了時、`blocked` は対応が必要なときに鳴ります。Settings > Alerts の Play ボタンで試聴できます。サウンドは個人設定なので、レイアウトを切り替えても残ります。使用する権利のあるファイルを使ってください。
 
@@ -147,4 +147,4 @@ rm -f ~/Library/LaunchAgents/dev.herdr-traveler.builder-models.plist
 
 コードは Apache 2.0 です。[LICENSE](LICENSE) と [NOTICE](NOTICE) をご覧ください。`traveler-spaces`、`traveler-tabs`、`traveler-chrome` は Herdr 標準 MOD の改変版です。
 
-画像は Meta AI で生成したもので、Apache ライセンスの対象**外**です。[ART-NOTICE.md](ART-NOTICE.md) をご覧ください。キャラクターはすべてオリジナルです。本プロジェクトは Herdr やゲーム会社とは関係ありません。
+画像は Apache ライセンスの対象**外**です。3D キャラクターの権利はすべて留保されています。このレイアウトと一緒に使うことはできますが、他の用途への流用、単体での配布、販売はできません。建物・背景・アイコンは画像生成モデルで作ったものです。[ART-NOTICE.md](ART-NOTICE.md) をご覧ください。キャラクターはすべてオリジナルです。本プロジェクトは Herdr やゲーム会社とは関係ありません。

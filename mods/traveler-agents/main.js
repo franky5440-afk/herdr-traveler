@@ -11,7 +11,7 @@ const SESSIONS_DIR = `${HOME}/data/traveler/sessions`;
 const ROSTER_FILE = `${HOME}/data/traveler/roster.json`;
 const JOBS_FILE = `${HOME}/mods/traveler-agents/jobs.json`;
 const PIC = 72;
-// Full-body sprites are 36x48 pixels at 4x: 72x96 points, two pixels per point on Retina.
+// Full-body sprites are 144x192, drawn at 72x96 points: two pixels per point on Retina.
 const SPRITE_W = 72;
 const SPRITE_H = 96;
 const STATUS = { working: "Working", blocked: "Needs you", done: "Done", idle: "Idle" };
